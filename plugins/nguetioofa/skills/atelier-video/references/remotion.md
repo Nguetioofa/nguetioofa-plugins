@@ -7,9 +7,19 @@
 - Pièces rendues à part quand un montage MLT suit (ouverture, écran habillé, cartons, fin) ;
   un seul rendu quand le film est fabriqué image par image (film personnel).
 - Médias dans `public/` (`staticFile`) ; suites d'images Blender dans `public/<plan>/0001.png…`.
-- Un rendu se lance par un script Node (`bundle`, `selectComposition`, `renderMedia` /
-  `renderStill`) avec le Chromium de Playwright (`browserExecutable`). Mode `--images` (quelques
+- Un rendu se lance par un script Node (`bundle` puis **`nettoyerApres(serveUrl)`**, `selectComposition`,
+  `renderMedia` / `renderStill`) avec le Chromium de Playwright (`browserExecutable`). Mode `--images` (quelques
   instants en PNG) avant tout rendu complet.
+
+## Temporaires : 40 Go en deux jours
+
+Chaque `bundle()` **recopie tout le dossier `public`** (captures, suites d'images 3D) dans `%TEMP%`
+et ne l'efface jamais ; les rendus laissent aussi des dossiers `remotion-v4…-assets…`. Deux jours
+de vidéos ont rempli 40 Go sur C:. Règle : **juste après chaque `bundle()`, `nettoyerApres(serveUrl)`**
+(`lib/nettoyage.mjs` : efface le bundle et les médias du rendu à la sortie du script, Ctrl+C
+compris). Un processus tué de force ne nettoie pas : après un arrêt forcé, vider à la main les
+dossiers `remotion-webpack-bundle-*` et `remotion-v4*-assets*` de `%TEMP%`. Garder `public`
+léger (pas de copie inutile des suites d'images).
 
 ## Couleurs et formats
 

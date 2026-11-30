@@ -43,6 +43,11 @@ edge-tts (`msedge-tts`), service non officiel — demander avant de publier avec
 ≈ 0,5 s de silence au début et à la fin de chaque phrase, et rend vers −23 LUFS (remonter de 8 à
 9 dB au mixage).
 
+### `nettoyage.mjs` — obligatoire après chaque `bundle()` de Remotion
+
+`nettoyerApres(serveUrl)` efface le bundle et les médias du rendu à la fin du script (sinon `%TEMP%`
+se remplit d'environ 1 Go par rendu ; voir [`remotion.md`](remotion.md)).
+
 ### `lmms.mjs` — voir [`musique.md`](musique.md)
 
 `ecrireProjet(fichier, { bpm, mesures, volume, pistes: [{ nom, instrument, vol, pan, notes }] })`,

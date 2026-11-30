@@ -27,6 +27,7 @@ Emplacement par défaut : `D:\Logiciels` (un autre chemin se lit dans le `CLAUDE
 | `lib/lmms.mjs` (+ `lmms-zyn-gabarit.xml`) | | écrire un projet LMMS note par note et le rendre |
 | `lib/sons.mjs` | | bruitages synthétisés (aucun échantillon, aucune licence) |
 | `lib/mlt.mjs` | | écrire un montage MLT et le rendre par melt |
+| `lib/nettoyage.mjs` | **après chaque `bundle()`** | effacer les temporaires de Remotion (sinon ≈ 1 Go par rendu dans `%TEMP%`) |
 | `Blender/` (portable) | `blender.exe -b -P script.py -- …` | 3D réaliste, sans interface |
 | `Kdenlive/` (portable) | `bin\melt.exe` | moteur de montage MLT ; l'interface pour retoucher à la main |
 | `LMMS/` | `lmms.exe render …` | moteur de la musique |

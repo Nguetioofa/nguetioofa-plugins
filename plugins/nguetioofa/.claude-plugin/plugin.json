@@ -1,7 +1,7 @@
 {
   "name": "nguetioofa",
   "displayName": "Méthode Nguetioofa",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Méthode de travail de Nguetioofa pour tout projet .NET (API, MVC, Blazor) et tout front React + TypeScript, ergonomie des applications à tableau de bord, vidéos faites par du code (Remotion, Blender, LMMS, MLT), avec quatre agents génériques : développeur back, développeur front, relecteur à froid, aide.",
   "author": { "name": "Nguetioofa" },
   "homepage": "https://github.com/Nguetioofa/nguetioofa-plugins",
