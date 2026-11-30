@@ -1,0 +1,5 @@
+# Paquets autorisés à lancer leur script d'installation (binaire ffmpeg, esbuild de Remotion).
+allowBuilds:
+  ffmpeg-static: true
+  esbuild: true
+  msedge-tts: false
